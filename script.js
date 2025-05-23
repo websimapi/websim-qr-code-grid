@@ -1,4 +1,4 @@
-import QRCode from 'qrcode';
+import 'qrcode'; // Import for side effects, QRCode will be available on window
 
 document.addEventListener('DOMContentLoaded', () => {
     const gridContainer = document.getElementById('qr-grid-container');
@@ -17,13 +17,14 @@ document.addEventListener('DOMContentLoaded', () => {
         gridContainer.appendChild(qrItem);
 
         try {
-            new QRCode(qrItem, {
+            // Use window.QRCode as the library attaches itself to the global scope
+            new window.QRCode(qrItem, {
                 text: qrData,
                 width: 90, // Slightly smaller than container to fit border
                 height: 90,
                 colorDark : "#000000",
                 colorLight : "#ffffff",
-                correctLevel : QRCode.CorrectLevel.H
+                correctLevel : window.QRCode.CorrectLevel.H // Access CorrectLevel via window.QRCode
             });
         } catch (error) {
             console.error("Error generating QR code for item " + i + ":", error);
@@ -31,4 +32,3 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 });
-
