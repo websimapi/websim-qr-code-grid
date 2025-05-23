@@ -1,4 +1,4 @@
-import 'qrcode'; // Import for side effects, QRCode will be available on window
+// import 'qrcode'; // Removed: QRCode will be available globally via the script tag in index.html
 
 document.addEventListener('DOMContentLoaded', () => {
     const gridContainer = document.getElementById('qr-grid-container');
