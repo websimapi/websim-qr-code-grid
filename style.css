@@ -12,31 +12,78 @@ body {
 h1 {
     margin-bottom: 20px;
     color: #333;
+    text-align: center;
 }
 
-#qr-grid-container {
+#app-container {
+    /* Base styles, specific modes will override or add to this */
+}
+
+/* Styles for when a single QR code is shown */
+#app-container.single-qr-mode {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%; /* Helps with centering content */
+}
+
+.single-qr-display {
+    padding: 15px; /* Generous padding around the QR code */
+    background-color: #fff;
+    border: 3px solid #555;
+    border-radius: 8px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    /* Width and height will be determined by the QR code image + padding */
+}
+
+.single-qr-display.clickable {
+    cursor: pointer;
+    border-color: #007bff; /* Blue border to indicate clickability */
+}
+
+.single-qr-display.clickable:hover {
+    border-color: #0056b3; /* Darker blue on hover */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Ensure QR code image/canvas fills the designated space correctly */
+.single-qr-display img,
+.single-qr-display canvas {
+    display: block !important; /* Important to override library inline styles if any */
+    margin: auto !important; /* Center if smaller than container, though usually exact fit */
+}
+
+/* Styles for when the grid is shown */
+#app-container.grid-mode {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(4, 1fr);
+    grid-template-columns: repeat(4, 1fr); /* 4 columns */
+    grid-template-rows: repeat(4, 1fr);    /* 4 rows */
     gap: 10px;
     padding: 10px;
     background-color: #fff;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    /* The overall size of the grid container will be determined by its content and gap/padding */
+    /* max-width to prevent it from becoming too large on wide screens, if needed */
+    /* max-width: calc(4 * 100px + 3 * 10px + 2 * 10px); Approx 450px */
 }
 
 .qr-code-item {
-    width: 100px; /* Adjust size as needed */
-    height: 100px; /* Adjust size as needed */
+    width: 100px; /* Fixed size for each grid cell's content holder */
+    height: 100px;
     display: flex;
     align-items: center;
     justify-content: center;
     border: 1px solid #ddd;
-    box-sizing: border-box; /* Important for consistent sizing with borders */
+    box-sizing: border-box;
+    background-color: #fff; /* Ensure items are white if grid background changes */
 }
 
-.qr-code-item img {
-    max-width: 100%;
+.qr-code-item img,
+.qr-code-item canvas {
+    max-width: 100%;  /* Ensure QR code scales down if item padding is added */
     max-height: 100%;
+    display: block !important; /* Override library styles */
+    margin: auto !important; /* Center QR code within the 90x90 area if needed */
 }
-
