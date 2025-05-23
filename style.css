@@ -48,12 +48,10 @@ h1 {
 }
 
 /* Ensure QR code image/canvas fills the designated space correctly */
-.single-qr-display img {
-    display: block !important; 
-    margin: auto !important; 
-}
+.single-qr-display img,
 .single-qr-display canvas {
-    display: none !important; /* Hide canvas to prevent duplicates */
+    display: block; /* Removed !important to allow library to hide one element */
+    margin: auto !important; /* Center if smaller than container, though usually exact fit */
 }
 
 /* Styles for when the grid is shown */
@@ -82,12 +80,10 @@ h1 {
     background-color: #fff; /* Ensure items are white if grid background changes */
 }
 
-.qr-code-item img {
-    max-width: 100%;
-    max-height: 100%;
-    display: block !important; 
-    margin: auto !important; 
-}
+.qr-code-item img,
 .qr-code-item canvas {
-    display: none !important; /* Hide canvas to prevent duplicates */
+    max-width: 100%;  /* Ensure QR code scales down if item padding is added */
+    max-height: 100%;
+    display: block; /* Removed !important to allow library to hide one element */
+    margin: auto !important; /* Center QR code within the 90x90 area if needed */
 }
