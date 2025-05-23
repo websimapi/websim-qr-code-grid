@@ -92,7 +92,7 @@ h1 {
 .green-circle-qr {
     position: absolute;
     z-index: 10; /* Ensure it's on top of other grid items */
-    box-shadow: 0 0 12px rgba(0, 128, 0, 0.8); /* Green glow effect */
+    /* box-shadow: 0 0 12px rgba(0, 128, 0, 0.8); Removed green glow effect */
     border-radius: 4px; /* Slightly rounded corners for the container */
     /* background-color: rgba(200, 255, 200, 0.3); /* Optional: subtle background for the element itself */
     transition: top 0.4s ease-in-out, left 0.4s ease-in-out; /* Smooth movement */

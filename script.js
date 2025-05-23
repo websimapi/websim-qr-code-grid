@@ -6,7 +6,7 @@ const COUNTDOWN_START_VALUE = 5;
 const SINGLE_QR_IMAGE_SIZE = 150; // Pixel size for the QR code image itself (start & countdown)
 const GRID_QR_IMAGE_SIZE = 90;    // Pixel size for QR code images in the grid
 const GREEN_CIRCLE_QR_DATA = "🟢";
-const GREEN_CIRCLE_QR_SIZE = GRID_QR_IMAGE_SIZE; // Use same size as grid QR codes
+const GREEN_CIRCLE_QR_SIZE = Math.round(GRID_QR_IMAGE_SIZE * 1.15); 
 const GREEN_CIRCLE_ANIMATION_START_DELAY = 2000; // ms, delay before animation starts
 const GREEN_CIRCLE_MOVE_INTERVAL = 1500; // ms, how often it moves
 
