@@ -169,7 +169,7 @@ function showGridScreen() {
             height: GREEN_CIRCLE_QR_SIZE,
             colorDark: "#000000",
             colorLight: "#ffffff",
-            correctLevel: window.QRCode.CorrectLevel.H
+            correctLevel: window.QRCode.CorrectLevel.L // Changed from H to L for the green circle
         });
     } catch (error) {
         console.error("Error generating green circle QR code:", error);
