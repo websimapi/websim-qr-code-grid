@@ -64,8 +64,8 @@ h1 {
     background-color: #fff;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    position: relative; /* Added for absolute positioning of child elements */
     /* The overall size of the grid container will be determined by its content and gap/padding */
-    /* max-width to prevent it from becoming too large on wide screens, if needed */
     /* max-width: calc(4 * 100px + 3 * 10px + 2 * 10px); Approx 450px */
 }
 
@@ -86,4 +86,23 @@ h1 {
     max-height: 100%;
     display: block; /* Removed !important to allow library to hide one element */
     margin: auto !important; /* Center QR code within the 90x90 area if needed */
+}
+
+/* New styles for the green circle QR code */
+.green-circle-qr {
+    position: absolute;
+    z-index: 10; /* Ensure it's on top of other grid items */
+    box-shadow: 0 0 12px rgba(0, 128, 0, 0.8); /* Green glow effect */
+    border-radius: 4px; /* Slightly rounded corners for the container */
+    /* background-color: rgba(200, 255, 200, 0.3); /* Optional: subtle background for the element itself */
+    transition: top 0.4s ease-in-out, left 0.4s ease-in-out; /* Smooth movement */
+    display: flex; /* Helps center the QR image/canvas if needed */
+    align-items: center;
+    justify-content: center;
+}
+
+.green-circle-qr img,
+.green-circle-qr canvas {
+    display: block; /* Let qrcode.js hide one of them (img or canvas) */
+    margin: auto !important; /* Center QR code content within its container */
 }
