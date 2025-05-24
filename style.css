@@ -92,13 +92,13 @@ h1 {
 .green-circle-qr {
     position: absolute;
     z-index: 10; /* Ensure it's on top of other grid items */
-    /* box-shadow: 0 0 12px rgba(0, 128, 0, 0.8); Removed green glow effect */
     border-radius: 4px; /* Slightly rounded corners for the container */
-    /* background-color: rgba(200, 255, 200, 0.3); /* Optional: subtle background for the element itself */
-    transition: top 0.8s ease-in-out, left 0.8s ease-in-out; /* Smooth movement - increased duration */
+    transition: top 1.2s ease-in-out, left 1.2s ease-in-out; /* Smooth movement - increased duration from 0.8s */
     display: flex; /* Helps center the QR image/canvas if needed */
     align-items: center;
     justify-content: center;
+    border: 1px solid white; /* Added white outline */
+    box-sizing: border-box; /* Ensure border is included in width/height if it matters, or adjust size */
 }
 
 .green-circle-qr img,

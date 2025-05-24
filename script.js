@@ -8,7 +8,7 @@ const GRID_QR_IMAGE_SIZE = 90;    // Pixel size for QR code images in the grid
 const GREEN_CIRCLE_QR_DATA = "🟢";
 const GREEN_CIRCLE_QR_SIZE = Math.round(GRID_QR_IMAGE_SIZE * 1.15); 
 const GREEN_CIRCLE_ANIMATION_START_DELAY = 2000; // ms, delay before animation starts
-const GREEN_CIRCLE_MOVE_INTERVAL = 2500; // ms, how often it moves
+const GREEN_CIRCLE_MOVE_INTERVAL = 3000; // ms, how often it moves
 
 const GRID_ROWS = 4;
 const GRID_COLS = 4;
